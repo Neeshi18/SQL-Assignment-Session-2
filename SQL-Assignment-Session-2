@@ -1,0 +1,57 @@
+use food_delivery_db;
+Create table restaurants (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    cuisine VARCHAR(30),
+    location VARCHAR(50),
+    rating DECIMAL(2,1)
+);
+insert into restaurants values
+(1, 'Spice Villa', 'Indian', 'Vadodara', 4.5),
+(2, 'Pizza Hub', 'Italian', 'Ahmedabad', 4.2),
+(3, 'Burger Point', 'Fast Food', 'Surat', 4.0),
+(4, 'Royal Dine', 'Punjabi', 'Rajkot', 4.6),
+(5, 'Green Bowl', 'Healthy', 'Vadodara', 4.3);
+CREATE TABLE zomato_reviews (
+    review_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    rating DECIMAL(2,1),
+    review TEXT
+);
+Insert into zomato_reviews values
+(101, 'Spice Villa', 4.5, 'Excellent food'),
+(102, 'Pizza Hub', 4.2, 'Nice pizza'),
+(103, 'Burger Point', 4.0, 'Good burgers'),
+(104, 'Royal Dine', 4.6, 'Amazing service'),
+(105, 'Green Bowl', 4.3, 'Healthy meals');
+Select * from restaurants;
+select name, rating from zomato_reviews;
+Use music_streaming_db;
+create table movies (
+    movie_id INT PRIMARY KEY,
+    movie_name VARCHAR(50),
+    release_year INT,
+    genre VARCHAR(30)
+);
+insert into movies values
+(1, '3 Idiots', 2009, 'Comedy'),
+(2, 'Dangal', 2016, 'Sports'),
+(3, 'KGF', 2018, 'Action'),
+(4, 'Pushpa', 2021, 'Action'),
+(5, 'Jawan', 2023, 'Action');
+create table products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    stock INT
+);
+Insert into products values
+(1, 'Laptop', 'Electronics', 55000.00, 15),
+(2, 'Mouse', 'Electronics', 799.00, 50),
+(3, 'Keyboard', 'Electronics', 1499.00, 40),
+(4, 'Office Chair', 'Furniture', 6500.00, 10),
+(5, 'Notebook', 'Stationery', 120.00, 100);
+select movie_name as 'Title', release_year as 'Year Released'from movies;
+# This query retrieves all columns and records from the products table.
+Select * from products;
